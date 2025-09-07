@@ -1,0 +1,92 @@
+
+
+/* SPINNING BOOK STUFF */
+.scene {
+    perspective: 1000px; /* Base value, will be adjusted by JS */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    background: transparent;
+    min-height: 600px; /* Reserve space while images load */
+}
+
+.box {
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rotate 24s linear infinite;
+    will-change: transform; /* Optimize for animation */
+    /* Dimensions will be set by JS */
+}
+
+/* Keep all your existing face styles, but remove fixed dimensions */
+.box__face {
+    position: absolute;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: 3px solid black;
+    /* Dimensions and transforms will be set by JS */
+    top: 0; /* Ensure consistent positioning baseline */
+    left: 0; /* Ensure consistent positioning baseline */
+}
+
+@keyframes rotate {
+    from {
+        transform: rotateY(0deg);
+    }
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+.box__face--front {
+    border: 3px solid black;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 5px;
+}
+
+.box__face--back {
+    border: 3px solid black;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 5px;
+}
+
+.box__face--left {
+    border: 3px solid black;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 5px;
+}
+
+.box__face--right {
+    border: 3px solid black;
+}
+
+/* Add this for better 3D positioning */
+.box__face--right {
+    transform-origin: center center; /* Ensure transforms happen from center */
+}
+
+/* Pause animation on hover for better UX */
+.box:hover {
+    animation-play-state: paused;
+}
+
+/* Respect user preferences */
+@media (prefers-reduced-motion: reduce) {
+    .box {
+        animation: none;
+        transform: rotateY(-15deg); /* Static angled view */
+    }
+}
+
+
+
+
+

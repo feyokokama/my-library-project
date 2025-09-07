@@ -1,0 +1,19 @@
+# Spring Boot / Java
+/backend/target/
+/backend/*.jar
+/backend/*.war
+/backend/*.class
+/backend/*.iml
+/backend/.idea/
+/backend/logs/
+# Keep application.properties private if it has passwords
+/backend/application.properties
+
+# React / Node.js
+/frontend/node_modules/
+/frontend/build/
+/frontend/.env
+
+# OS / IDE files
+.DS_Store
+Thumbs.db

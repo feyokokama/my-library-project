@@ -1,0 +1,437 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: auto;
+  font-family: 'Poppins', sans-serif;
+  color: var(--text-color, #333); /* <- use the variable */
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+}
+
+#root {
+  width: 1000px;
+  margin: auto;
+  box-sizing: border-box;
+  overflow: auto;
+}
+
+
+
+
+
+
+
+
+
+.container {
+  display: flex;
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.column {
+  padding: 15px;
+  border: 1px solid var(--text-color, #333);
+  box-sizing: border-box;
+  min-width: 0;       /* important to allow proper shrinking inside flex */
+}
+
+
+
+/* fontSizes.css */
+
+.font-small {
+  font-size: 0.75rem;
+}
+
+.font-medium {
+  font-size: 1rem;
+}
+
+.font-big {
+  font-size: 1.25rem;
+  font-weight: bold; /* makes title and authors bold */
+}
+
+
+
+
+
+/* Buttons */
+button {
+  background: none;
+  color: var(--text-color, #333);
+  padding: 0.6em 1.2em;
+  border: 1px solid var(--text-color, #333);
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  background: var(--text-color, #333);
+  color: #fff;
+}
+
+
+
+/* Select */
+select {
+  background: none;
+  color: var(--text-color, #333);
+  padding: 0.5em 1em;
+  border: 1px solid var(--text-color, #333);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Hover effect - border appears more vibrant */
+select:hover {
+  border-color: var(--text-color, #333);
+}
+
+/* Focused state - for accessibility */
+select:focus {
+  outline: none;
+  border-color: var(--text-color, #333);
+}
+
+/* Disabled state */
+select:disabled {
+  border-color: #aaa;
+  color: #aaa;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+
+
+/* Fieldset & Legend */
+fieldset {
+  border: 1px solid var(--text-color, #333);
+  padding: 1em;
+  margin: 1em 0;
+  color: var(--text-color, #333);
+}
+
+legend {
+  padding: 0 0.5em;
+  font-weight: bold;
+  color: var(--text-color, #333);
+}
+
+
+
+/* Spacer.css */
+
+.spacer {
+  height: 20px; /* vertical space */
+  width: 100%;  /* takes full width but no visible content */
+}
+
+.spacer2 {
+  height: 10px; /* vertical space */
+  width: 100%;  /* takes full width but no visible content */
+}
+
+
+
+
+/* hr-spacer.css */
+
+.hr-spacer {
+  border: none;              /* Remove default <hr> border */
+  border-top: 1px solid var(--text-color, #333); /* thin line using text color */
+  margin: 1em 0;             /* vertical spacing */
+  width: 100%;               /* full width */
+}
+
+
+
+
+
+
+
+
+
+
+/* Links */
+a {
+  color: var(--text-color, #333);        /* <- use variable */
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--text-color, #666);       /* darker/lighter on hover */
+  text-decoration: underline;
+}
+
+/* ul li styled as book items */
+ul {
+  padding: 0;
+  margin: 0;
+  list-style: none; /* remove bullets */
+}
+
+li {
+  padding: 10px 12px;
+  color: var(--text-color, #333); /* dynamic text color */
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  cursor: default;
+}
+
+li:hover {
+  transform: translateY(-1px); /* tiny lift effect */
+}
+
+
+
+
+
+
+
+
+
+/* Checkbox base */
+input[type="checkbox"] {
+  appearance: none; /* remove o estilo padrão */
+  -webkit-appearance: none;
+  background-color: transparent;
+  margin: 0;
+  font: inherit;
+  color: currentColor;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--text-color, #333);
+  border-radius: 4px; /* deixe 50% para ficar circular */
+  align-items: center;       /* verticalmente */
+  justify-content: center;   /* horizontalmente */
+  vertical-align: middle;    /* alinha com texto ao lado */
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  margin-right: 5px;
+}
+
+/* Marcado */
+input[type="checkbox"]:checked {
+  background-color: var(--text-color, #333);
+  border-color: var(--text-color, #333);
+}
+
+/* Ícone de check */
+input[type="checkbox"]::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: transform 0.1s ease-in-out;
+  background-color: white;
+  clip-path: polygon(14% 44%, 0% 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+/* Quando marcado */
+input[type="checkbox"]:checked::before {
+  transform: scale(1);
+}
+
+/* Hover */
+input[type="checkbox"]:hover {
+  border-color: #555;
+}
+
+/* Desabilitado */
+input[type="checkbox"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+
+
+
+
+
+
+
+
+/* Radio base */
+input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent;
+  margin: 0;
+  font: inherit;
+  color: currentColor;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--text-color, #333);
+  border-radius: 50%;
+  vertical-align: middle; /* alinha com texto */
+  cursor: pointer;
+  position: relative; /* para posicionar o ::before */
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  margin-right: 5px;
+}
+
+/* Círculo interno */
+input[type="radio"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background-color: var(--text-color, #333);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.1s ease-in-out;
+}
+
+/* Quando marcado */
+input[type="radio"]:checked::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Hover */
+input[type="radio"]:hover {
+  border-color: #555;
+}
+
+/* Desabilitado */
+input[type="radio"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+
+
+
+
+
+
+/* Base text input */
+input[type="text"] {
+  width: 100%;                /* take full width of parent */
+  font-family: inherit;       /* inherit font from page */
+  font-size: 1rem;            /* default font size */
+  color: var(--text-color, #333);
+  border: 1px solid var(--text-color, #333);
+  border-radius: 4px;         /* slightly rounded corners */
+  background-color: transparent;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Focused state */
+input[type="text"]:focus {
+  outline: none;
+  border-color: #555;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+}
+
+/* Hover state */
+input[type="text"]:hover:not(:disabled) {
+  border-color: #555;
+}
+
+/* Disabled state */
+input[type="text"]:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: #aaa;
+}
+
+
+
+
+
+
+
+/* Base textarea */
+textarea {
+  width: 100%;                 /* fill parent width */
+  min-height: 50px;            /* initial height */
+  padding: 0.5em 0.75em;       /* comfortable padding */
+  font-family: inherit;        /* inherit page font */
+  font-size: 1rem;
+  color: var(--text-color, #333);
+  border: 1px solid var(--text-color, #333);
+  border-radius: 4px;
+  background-color: transparent;
+  box-sizing: border-box;
+  resize: vertical;            /* user can resize vertically only */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Focused state */
+textarea:focus {
+  outline: none;
+  border-color: #555;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.1);
+}
+
+/* Hover state */
+textarea:hover:not(:disabled) {
+  border-color: #555;
+}
+
+/* Disabled state */
+textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: #aaa;
+}
+
+
+
+
+
+/* Base color input */
+input[type="color"] {
+  cursor: pointer;
+  height: 20px;
+  width: 20px;
+  border: none;
+  padding: 0;
+  background: none;
+}
+
+
+/* Remove number input arrows globally - THIS ACTUALLY WORKS */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Optional: Remove arrows in Edge */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -ms-inner-appearance: none;
+}
